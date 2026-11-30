@@ -1,0 +1,266 @@
+[
+  {
+    "text": "Toshkentdan Urgutga 2 odam bor",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Urgutga odam bor",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Urgutga bitta kishi bor hozir",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkendan samarqanga pochta bor",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Chilonzordan Urgutga 2 odam bor shoshilinch",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Samarqanddan Toshkentga 1 kishi bor 901234567",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Urgutga 3 odam bor ertaga soat 17 ga",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkentdan Urgutga mashina kerak",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Samarqandan Toshkentga moshin bormi srochniga",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkentdan Urgutga bittto odam bor surochni",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Urgutdan Toshkentga taksi kk",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Тошкентдан Ургутга 2 киши бор",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Тошкентдан Самарқандга машина керак",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkentdan narpayga pochta bor tom bagajli moshina kerak 901234567",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkentdan qorasuvga pochta bor 901234567",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkendan urgutga 2 kishi bor srroshni qaytadigan moshin kerak 901234567",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Urgutdan Toshkentga 6 kishilik Largus kerak, tom bagaj bormi? 901234567",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Urgutdan Toshkentga mashina Jentra kerak, eshikdan eshikkacha olib bora olasizmi?",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Assalomu alaykum Jartepadan Toshkentga 1 kishi bor 901234567",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkentdan Urgutga 2 kishi bor tushdan keyin",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkentdan Urgutga, 1 kishi, soat 17 ga",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "😀🚕 Toshkentdan Samarqandga mashina kerak. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. Oilamiz va sumkalarimiz bilan boramiz. ",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkentdan Urgutga pochta yuborish uchun taksi kerak",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkentdan Samarqandga taksi kerak. 🚕 Bolalarim bilan boraman, yo‘l davomida dam olishimiz ham kerak. Bolalarim bilan boraman, yo‘l davomida dam olishimiz ham kerak. Bolalarim bilan boraman, yo‘l davomida dam olishimiz ham kerak. Bolalarim bilan boraman, yo‘l davomida dam olishimiz ham kerak. Bolalarim bilan boraman, yo‘l davomida dam olishimiz ham kerak. Bolalarim bilan boraman, yo‘l davomida dam olishimiz ham kerak. Bolalarim bilan boraman, yo‘l davomida dam olishimiz ham kerak. Bolalarim bilan boraman, yo‘l davomida dam olishimiz ham kerak. Bolalarim bilan boraman, yo‘l davomida dam olishimiz ham kerak. Bolalarim bilan boraman, yo‘l davomida dam olishimiz ham kerak. ",
+    "expected": "CUSTOMER_REQUEST"
+  },
+  {
+    "text": "Toshkentdan Urgutga odam pochta bulsa olaman mashina Kobalt salonda ayol kishi bor 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Urgutdan yuramiz Jartepadan yuramiz Tayloqdan yuramiz Toshkentga yuramiz POCHTA UCHUN TOM BAGAJ BOR 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Samarqand\nUrgut\nChumchuqli\nMumunobod\nTerakdan\nJartepa dan Toshkentga yuramiz 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "🚕🚕 Тошкентдан Самарканд Тайлок Ургут Жартепга 6 кишилик Ларгус бор томда багаж бор клент вактига караб юрамиз 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "▶️ T O SH K E N D A N\nS A M A R Q A N D G A\nO D A M. X A M D A\nP O CH T A , O L A M I Z\nM O SH I N A. K O B O L T\nT O M BAGAJ BOR 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "🚖 TOSHKENTDAN SAMARQAND URGUTGA AVTO JENTRA. TOMDA BAGAJ. 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Самарканддан Тошкентга АВТО КОБАЛТ томда багаж 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Samarqand Urgut Jartepadan Toshkentga chiqamiz eshikdan eshikkacha 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Toshkentdan Urgutga AVTO MALIBU Xizmatingizdamiz 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "TOSHKENT SAMARQAND URGUT 6 KISHILIK LARGUS ESHIKDAN ESHIKKACHA 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Toshkentdan Urgutga yolga chiqamiz Mashina Cobalt Tom bagaj xizmatdamiz 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Samarqanddan Toshkentga 2 odam pochta olib yuramiz",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Toshkentdan Urgutga yuramiz Bosh joy 4 ta Mijoz vaqtiga qarab Avto Jentra",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Toshkentdan Urgutga Pochta qabul qilinadi Manzildan manzilgacha",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Urgutdan Toshkentga 3 odam pochta bolsa ham olib ketamiz",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Toshkentdan Urgutga joy bor",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Toshkentdan Urgutga 1 kishi soat 17 ga pochta olamiz",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "Toshkentdan Urgutga mashina Jentra tomda bagaj Qulay qatnov, manzildan manzilgacha, xizmatingizdamiz. Qulay qatnov, manzildan manzilgacha, xizmatingizdamiz. Qulay qatnov, manzildan manzilgacha, xizmatingizdamiz. Qulay qatnov, manzildan manzilgacha, xizmatingizdamiz. Qulay qatnov, manzildan manzilgacha, xizmatingizdamiz. Qulay qatnov, manzildan manzilgacha, xizmatingizdamiz. Qulay qatnov, manzildan manzilgacha, xizmatingizdamiz. Qulay qatnov, manzildan manzilgacha, xizmatingizdamiz. 901234567",
+    "expected": "DRIVER_OFFER"
+  },
+  {
+    "text": "⚠️ Jasurbek Guruhda yozish uchun 10 ta odam qo'shishingiz kerak 👉 /guruh odam qo'shishni o'chirish",
+    "expected": "ADVERTISEMENT"
+  },
+  {
+    "text": "Kredit rasmiylashtiramiz Istalgan miqdorda bizga murojaat qiling https://example.test",
+    "expected": "ADVERTISEMENT"
+  },
+  {
+    "text": "Zamonaviy mebel sotamiz Buyurtma bering yetkazib berish bor 901234567",
+    "expected": "ADVERTISEMENT"
+  },
+  {
+    "text": "Onlayn pul ishlash Har kuni daromad Registratsiya qilib vazifa bajaring Kanalga obuna boling",
+    "expected": "ADVERTISEMENT"
+  },
+  {
+    "text": "Sertifikat kurslar qabul boshlandi Havola orqali royxatdan oting bizga murojaat qiling",
+    "expected": "ADVERTISEMENT"
+  },
+  {
+    "text": "Assalomu alaykum Bizning bot orqali tez va oson taxi toping Pastdagi tugmasini bosing va foydalanishni boshlang",
+    "expected": "ADVERTISEMENT"
+  },
+  {
+    "text": "Уй Жой куриш учун Шахсий томорка Сотилади 31,5 Соток Кадастри бор",
+    "expected": "ADVERTISEMENT"
+  },
+  {
+    "text": "Barcha turdagi zamonaviy antiradarlarni proshivka va bazasini yangilaymiz",
+    "expected": "ADVERTISEMENT"
+  },
+  {
+    "text": "Telefon sotiladi 901234567",
+    "expected": "ADVERTISEMENT"
+  },
+  {
+    "text": "Reklama joylashtirish uchun murojaat qiling",
+    "expected": "ADVERTISEMENT"
+  },
+  {
+    "text": "901234567",
+    "expected": "OTHER"
+  },
+  {
+    "text": "+998 90 123 45 67 / 91 234 56 78",
+    "expected": "OTHER"
+  },
+  {
+    "text": "Assalomu alaykum Sizning zakazingiz shafyorlar guruhiga tushdi",
+    "expected": "OTHER"
+  },
+  {
+    "text": "Toshkentdan Urgutga mashina topdim kerak emas",
+    "expected": "OTHER"
+  },
+  {
+    "text": "Toshkentdan Urgutga 2 kishi",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "text": "Urgutga odam bor?",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "text": "Urgutga 2 kishi bor emas",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "text": "Urgutga 2 kishi bor pochta olamanmi?",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "text": "Toshkentdan Urgutga soat 17 da yuramiz bir kishi",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "text": "Toshkentdan Urgutga bir kishi soat 25 ga",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "text": "Toshkentdan Urgutga taksi kerak AVTO JENTRA TOMDA BAGAJ 901234567",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "text": "Odam olaman degan haydovchi bormi?",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "text": "Toshkent Samarqand Urgut Jartepa haqida ma’lumot. 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma 😀 muhim eslatma ",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "text": "Toshkentdan Urgutga bir kishi soat 17 ga joy bor taksi kerak",
+    "expected": "UNCERTAIN"
+  }
+]

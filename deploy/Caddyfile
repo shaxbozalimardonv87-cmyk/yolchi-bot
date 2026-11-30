@@ -1,0 +1,15 @@
+{$YOLCHI_DOMAIN} {
+ encode zstd gzip
+ request_body {
+  max_size 64KB
+ }
+ header {
+  Strict-Transport-Security "max-age=31536000"
+  X-Content-Type-Options "nosniff"
+  Referrer-Policy "no-referrer"
+  Content-Security-Policy "default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors https://web.telegram.org https://*.telegram.org; object-src 'none'; base-uri 'self'; form-action 'self'"
+ }
+ @internal path /actuator/*
+ respond @internal 404
+ reverse_proxy app:8080
+}

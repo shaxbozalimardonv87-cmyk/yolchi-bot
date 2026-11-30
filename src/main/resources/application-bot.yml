@@ -1,0 +1,43 @@
+spring:
+  main:
+    web-application-type: servlet
+  datasource:
+    url: ${YOLCHI_DB_URL:jdbc:postgresql://localhost:55434/yolchi}
+    username: ${YOLCHI_DB_USER:yolchi}
+    password: ${YOLCHI_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 16
+  data:
+    redis:
+      host: ${YOLCHI_REDIS_HOST:localhost}
+      port: ${YOLCHI_REDIS_PORT:6379}
+      timeout: 1s
+      connect-timeout: 1s
+  task:
+    scheduling:
+      pool:
+        size: 4
+  flyway:
+    locations: classpath:db/bot
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+  tomcat:
+    max-http-form-post-size: 64KB
+management:
+  server:
+    port: 9090
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+yolchi:
+  telegram:
+    enabled: ${YOLCHI_TELEGRAM_ENABLED:false}
+
+management.metrics.distribution.percentiles-histogram.http.server.requests: true

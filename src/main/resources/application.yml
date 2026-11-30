@@ -1,0 +1,18 @@
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  datasource:
+    url: ${POC_DB_URL:jdbc:postgresql://localhost:55433/yolchi_poc}
+    username: ${POC_DB_USER:yolchi_poc}
+    password: ${POC_DB_PASSWORD:local_poc_only}
+    hikari:
+      maximum-pool-size: 8
+      connection-timeout: 10000
+  flyway:
+    enabled: true
+logging:
+  level:
+    root: WARN
+    org.apache.kafka: ERROR
+    com.rabbitmq: ERROR

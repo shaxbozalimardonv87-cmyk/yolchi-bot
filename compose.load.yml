@@ -1,0 +1,32 @@
+name: yolchi-load-test
+services:
+  load:
+    image: maven:3.9.9-eclipse-temurin-21
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - yolchi-poc_maven-cache:/root/.m2
+    networks: [poc]
+    environment:
+      MAVEN_OPTS: -Xms256m -Xmx1536m
+      YOLCHI_LOCAL_LOAD: "true"
+      YOLCHI_LOAD_RATE: "200"
+      YOLCHI_LOAD_SECONDS: "1800"
+      YOLCHI_LOAD_REPORT: reports/application-200-1800.json
+      YOLCHI_DB_URL: jdbc:postgresql://postgres:5432/yolchi_load_test
+      YOLCHI_DB_USER: yolchi_poc
+      YOLCHI_DB_PASSWORD: local_poc_only
+      YOLCHI_OWNER_ID: "1001"
+      TELEGRAM_BOT_TOKEN: LOCAL_SYNTHETIC_TEST_TOKEN
+      YOLCHI_KEY_DIR: /tmp/load-keys
+      YOLCHI_TELEGRAM_ENABLED: "false"
+      YOLCHI_BOT_ENABLED: "false"
+      SPRING_MAIN_WEB_APPLICATION_TYPE: none
+    command: ["mvn","-B","-q","-Ptdlight","test-compile","exec:java","-Dexec.classpathScope=test","-Dexec.mainClass=uz.yolchi.testing.ApplicationLoad"]
+networks:
+  poc:
+    external: true
+    name: yolchi-poc_default
+volumes:
+  yolchi-poc_maven-cache:
+    external: true

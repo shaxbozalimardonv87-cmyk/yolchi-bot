@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'.',testMatch:'*.spec.ts',fullyParallel:false,workers:1,retries:0,timeout:30000,reporter:[['list'],['json',{outputFile:'../reports/ui-tests.json'}]],use:{baseURL:process.env.YOLCHI_UI_URL||'http://yolchi-app-test:8080',headless:true,channel:process.env.YOLCHI_BROWSER_CHANNEL,trace:'retain-on-failure',screenshot:'only-on-failure'},outputDir:'../reports/ui-artifacts'});

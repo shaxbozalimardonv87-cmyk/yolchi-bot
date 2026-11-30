@@ -1,0 +1,3 @@
+CREATE TABLE inbox(id uuid PRIMARY KEY, account_id bigint NOT NULL, chat_id bigint NOT NULL, message_id bigint NOT NULL, event_key text NOT NULL, metadata jsonb NOT NULL, payload bytea, category text NOT NULL, state text NOT NULL DEFAULT 'PENDING', attempts integer NOT NULL DEFAULT 0, due_at timestamptz NOT NULL DEFAULT now(), published_at timestamptz, received_at timestamptz NOT NULL DEFAULT now(), completed_at timestamptz, UNIQUE(account_id,chat_id,message_id,event_key));
+CREATE INDEX inbox_pending ON inbox(state,due_at,received_at);
+ALTER TABLE messages ADD COLUMN telegram_edit_at bigint NOT NULL DEFAULT 0;

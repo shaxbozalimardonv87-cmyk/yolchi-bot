@@ -1,0 +1,37 @@
+name: yolchi-local-test
+services:
+  app-test:
+    image: maven:3.9.9-eclipse-temurin-21
+    container_name: yolchi-app-test
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - yolchi-poc_maven-cache:/root/.m2
+    networks: [poc]
+    ports: ["127.0.0.1:18088:8080"]
+    environment:
+      YOLCHI_LOCAL_TEST_SERVER: "true"
+      YOLCHI_DB_URL: jdbc:postgresql://postgres:5432/yolchi_ui_test
+      YOLCHI_DB_USER: yolchi_poc
+      YOLCHI_DB_PASSWORD: local_poc_only
+      YOLCHI_OWNER_ID: "1001"
+      TELEGRAM_BOT_TOKEN: LOCAL_SYNTHETIC_TEST_TOKEN
+      YOLCHI_KEY_DIR: /workspace/.local/ui-test-keys
+      YOLCHI_TELEGRAM_ENABLED: "false"
+      YOLCHI_BOT_ENABLED: "false"
+    command: ["mvn","-B","-q","-Ptdlight","-Dpoc.build.directory=target-ui","test-compile","exec:java","-Dexec.classpathScope=test","-Dexec.mainClass=uz.yolchi.testing.LocalHarness"]
+  browser:
+    image: mcr.microsoft.com/playwright:v1.56.1-noble
+    working_dir: /workspace/ui-tests
+    volumes: [".:/workspace"]
+    networks: [poc]
+    environment:
+      YOLCHI_UI_URL: http://yolchi-app-test:8080
+    command: ["sh","-c","npm install --ignore-scripts && npm test"]
+networks:
+  poc:
+    external: true
+    name: yolchi-poc_default
+volumes:
+  yolchi-poc_maven-cache:
+    external: true

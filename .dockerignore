@@ -1,0 +1,10 @@
+.git
+.env*
+.local
+reports
+target*
+frontend/node_modules
+frontend/dist
+ui-tests/node_modules
+src/main/resources/static
+*.log
