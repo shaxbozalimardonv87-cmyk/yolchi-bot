@@ -34,6 +34,6 @@
       <dependency><groupId>it.tdlight</groupId><artifactId>tdlight-java</artifactId></dependency>
       <dependency><groupId>it.tdlight</groupId><artifactId>tdlight-natives</artifactId><classifier>${tdlight.native}</classifier></dependency>
     </dependencies>
-    <build><plugins><plugin><groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId><version>3.6.0</version><executions><execution><id>tdlight-source</id><phase>generate-sources</phase><goals><goal>add-source</goal></goals><configuration><sources><source>src/tdlight/java</source></sources></configuration></execution></executions></plugin></plugins></build>
+    <build><plugins><plugin><groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId><version>3.8.0</version><executions><execution><id>tdlight-source</id><phase>generate-sources</phase><goals><goal>add-source</goal></goals><configuration><sources><source>src/tdlight/java</source></sources></configuration></execution></executions></plugin></plugins></build>
   </profile></profiles>
 </project>
