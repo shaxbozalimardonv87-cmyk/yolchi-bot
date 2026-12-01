@@ -109,7 +109,7 @@ public class Auth {
             if (db.update(
                     "insert into auth_replays(hash,expires_at) values (?,now()+interval '6"
                         + " minutes') on conflict do nothing",
-                    signature)
+                    HexFormat.of().formatHex(expected))
                 == 0)
               throw new ApiError(401, "Kirish ma’lumoti ishlatilgan. Mini App’ni qayta oching");
             db.update(

@@ -792,9 +792,9 @@ function App() {
                 {dashboard.filterStats.reasons.map((reason:Row)=><div className="stat-row" key={reason.reason}><span>{reason.reason}</span><b>{reason.count}</b></div>)}
               </details>}
             </section>}
-            <section className="panel">
+            {(can(actor, "super") || dashboard.telegramConfigured === false) && <section className="panel">
               <h2>E’tibor talab qiladi</h2>
-              {dashboard.alerts?.length ? (
+              {can(actor, "super") && (dashboard.alerts?.length ? (
                 dashboard.alerts.map((a: Row) => (
                   <div className="alert-row" key={a.id}>
                     <span className="alert-icon">!</span>
@@ -806,14 +806,14 @@ function App() {
                 ))
               ) : (
                 <p className="muted">Faol ogohlantirishlar yo‘q.</p>
-              )}
+              ))}
               {!dashboard.telegramConfigured && (
                 <p className="hint">
                   Telegram tokeni hali ulanmagan. Guruhlarga yuborish
                   yoqilmagan.
                 </p>
               )}
-            </section>
+            </section>}
           </>
         ) : (
           <>

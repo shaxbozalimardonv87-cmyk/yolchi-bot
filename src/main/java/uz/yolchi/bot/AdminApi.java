@@ -73,7 +73,7 @@ public class AdminApi {
 
   @GetMapping("/dashboard")
   Object dashboard(HttpServletRequest r) {
-    auth.require(r, "dashboard");
+    var actor = auth.require(r, "dashboard");
     var result = new LinkedHashMap<String, Object>();
     result.put("sources", db.count("select count(*) from sources"));
     result.put("activeSources", db.count("select count(*) from sources where enabled"));
@@ -96,8 +96,10 @@ public class AdminApi {
         db.count(
             "select greatest((select count(*) from request_sources)-(select count(*) from"
                 + " requests),0)"));
-    result.put(
-        "alerts", db.rows("select * from alerts where active order by updated_at desc limit 10"));
+    if (actor.superadmin()) {
+      result.put("alerts", db.rows(
+          "select id,summary,updated_at from alerts where active order by updated_at desc,id desc limit 10"));
+    }
     result.put("filterStats", filterStatistics.summary());
     result.put("telegramConfigured", bot.configured());
     return result;

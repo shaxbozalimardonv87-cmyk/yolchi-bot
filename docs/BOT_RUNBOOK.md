@@ -51,7 +51,7 @@ Key deletion yoki OS faylini o‘chirish SSD, snapshot, TDLib memory/cache va ba
 
 ## Kuzatuv
 
-`bash scripts/bot.sh monitor`: Prometheus `localhost:9091`, Grafana `localhost:3008`; faqat lokal portlar. Production uchun alohida kuchli Grafana paroli kerak. Actuator 9090 porti faqat Docker tarmog‘ida; Caddy undan tashqi foydalanishga yo‘l qo‘ymaydi.
+`bash scripts/bot.sh monitor`: Prometheus `localhost:9091`, Grafana `localhost:3008`; faqat lokal portlar. Monitoringni birinchi marta yoqishdan oldin loyiha ildizida faqat egasi o‘qiydigan `.env.grafana` faylini yarating (ruxsat `0600`). Undagi `GF_SECURITY_ADMIN_PASSWORD` qiymatiga parol menejerida yaratilgan kamida 16 belgili tasodifiy parolni yozing. Bu fayl faqat Grafana xizmatiga beriladi. Eski o‘rnatishlarda `GRAFANA_ADMIN_PASSWORD` ham qo‘llanadi. Mavjud Grafana bazasida parolni almashtirganda admin hisobini ham yangilang. Faqat faylni almashtirish yetarli bo‘lmaydi. Actuator 9090 porti faqat Docker tarmog‘ida; Caddy undan tashqi foydalanishga yo‘l qo‘ymaydi.
 
 Dashboard, navbat, review, UNKNOWN, DB pool, JVM/CPU, HTTP latency metrikalari. Ogohlantirishlar owner/faol Super Adminlarga; botga `/start` qilmagan shaxsga yetmasa Mini App’da undelivered holati ko‘rinadi.
 

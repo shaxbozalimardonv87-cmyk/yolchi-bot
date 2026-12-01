@@ -586,6 +586,27 @@ class ApplicationTest {
  @Test void allProtectedCollectionsRejectMissingSession()throws Exception{for(String name:List.of("sources","requests","reviews","team","settings","routes","dashboard"))mvc.perform(get("/api/"+name)).andExpect(status().isUnauthorized());}
  @Test void telegramInitDataSignatureExpiryAndReplay()throws Exception{String data=initData(1001,Instant.now().getEpochSecond());var login=auth.login(data);assertThat(login.get("token")).isNotNull();assertThatThrownBy(()->auth.login(data)).isInstanceOf(ApiError.class);assertThatThrownBy(()->auth.login(initData(1001,Instant.now().minusSeconds(600).getEpochSecond()))).isInstanceOf(ApiError.class);assertThatThrownBy(()->auth.login(data.replace("1001","1002"))).isInstanceOf(ApiError.class);}
  String initData(long id,long date)throws Exception{String user="{\"id\":"+id+",\"first_name\":\"Local\"}";String check="auth_date="+date+"\nuser="+user;String secret=System.getenv("TELEGRAM_BOT_TOKEN");String hash=HexFormat.of().formatHex(Auth.hmac(Auth.hmac("WebAppData".getBytes(StandardCharsets.UTF_8),secret),check));return "auth_date="+date+"&user="+URLEncoder.encode(user,StandardCharsets.UTF_8)+"&hash="+hash;}
+ @Test void loginStoresTheCanonicalVerifiedSignature() throws Exception {
+  String signed = initData(1001, Instant.now().getEpochSecond());
+  int hashStart = signed.indexOf("&hash=") + "&hash=".length();
+  String canonical = signed.substring(hashStart);
+  auth.login(signed.substring(0, hashStart) + canonical.toUpperCase(Locale.ROOT));
+  assertThat(db.one("select hash from auth_replays").get("hash")).isEqualTo(canonical);
+ }
+
+ @Test void dashboardRestrictsActiveAlertDetailsByRole() throws Exception {
+  db.update("insert into alerts(code,summary) values('local','Synthetic issue')");
+  for (long user : List.of(1001L, 2003L)) {
+   mvc.perform(get("/api/dashboard").header("Authorization",token(user))).andExpect(status().isOk())
+      .andExpect(jsonPath("$.alerts[0].summary").value("Synthetic issue"))
+      .andExpect(jsonPath("$.alerts[0].code").doesNotExist());
+  }
+  mvc.perform(get("/api/dashboard").header("Authorization",token(2001))).andExpect(status().isOk())
+     .andExpect(jsonPath("$.sources").isNumber()).andExpect(jsonPath("$.alerts").doesNotExist());
+  mvc.perform(get("/api/alerts").header("Authorization",token(2001))).andExpect(status().isForbidden());
+  mvc.perform(get("/api/dashboard").header("Authorization",token(2002))).andExpect(status().isForbidden());
+ }
+
  @Test void alertsGoOnlyToOwnerAndActiveSuperAdmin(){db.update("insert into alerts(code,summary) values('local','Synthetic issue')");publisher.notifications();assertThat(db.rows("select chat_id from deliveries where kind='ALERT'")).extracting(r->r.get("chat_id")).containsExactlyInAnyOrder(1001L,2003L);}
  @Test void encryptedPayloadDoesNotContainPlaintext(){UUID id=customer();var m=db.one("select payload,payload_key from messages where id=?",id);assertThat(new String((byte[])m.get("payload"),StandardCharsets.UTF_8)).doesNotContain("mashina kerak");assertThat(vault.open((UUID)m.get("payload_key"),(byte[])m.get("payload"))).contains("mashina kerak");}
  @Test void manualDestinationReplacementPreservesSentAndMovesPending()throws Exception{customer();publisher.send();receive(-1002,33L,t,"mashina kerak");mvc.perform(put("/api/routes/"+route+"/destination").header("Authorization",token(1001)).contentType("application/json").content("{\"chatId\":-9998,\"version\":1}")).andExpect(status().isOk());assertThat(db.one("select chat_id from deliveries where state='SENT'").get("chat_id")).isEqualTo(-9001L);assertThat(db.one("select chat_id from deliveries where state='PENDING'").get("chat_id")).isEqualTo(-9998L);}

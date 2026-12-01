@@ -65,9 +65,17 @@ services:
     image: grafana/grafana:12.2.1
     profiles: ["monitoring"]
     environment:
-      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-local-change-before-use}
+      GRAFANA_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-}
       GF_USERS_ALLOW_SIGN_UP: "false"
-    volumes: ["grafana:/var/lib/grafana", "./deploy/grafana:/etc/grafana/provisioning:ro", "./deploy/dashboards:/var/lib/grafana/dashboards:ro"]
+    env_file:
+      - path: .env.grafana
+        required: false
+    entrypoint: ["/bin/sh", "/etc/yolchi/grafana-entrypoint.sh"]
+    volumes:
+      - grafana:/var/lib/grafana
+      - ./deploy/grafana-entrypoint.sh:/etc/yolchi/grafana-entrypoint.sh:ro
+      - ./deploy/grafana:/etc/grafana/provisioning:ro
+      - ./deploy/dashboards:/var/lib/grafana/dashboards:ro
     ports: ["127.0.0.1:3008:3000"]
     depends_on: [prometheus]
     restart: unless-stopped
