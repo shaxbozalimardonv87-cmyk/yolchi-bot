@@ -30,8 +30,11 @@ services:
       YOLCHI_KEY_DIR: /data/keys
       YOLCHI_SESSION_DIR: /data/session
       JAVA_TOOL_OPTIONS: -Dit.tdlight.native.workdir=/td-native
+      YOLCHI_TRUSTED_PROXY_IPS: ${YOLCHI_TRUSTED_PROXY_IPS:-172.30.82.2}
+      YOLCHI_PROXY_CLIENT_IP_HEADER: X-Yolchi-Client-IP
     volumes: ["payload-keys:/data/keys", "userbot-session:/data/session"]
     ports: ["127.0.0.1:8088:8080"]
+    networks: [default, ingress]
     depends_on:
       postgres: {condition: service_healthy}
     restart: unless-stopped
@@ -42,6 +45,9 @@ services:
     tmpfs: ["/tmp:size=256m,mode=1777", "/td-native:rw,exec,nosuid,nodev,size=128m,mode=1777"]
   caddy:
     image: caddy:2-alpine
+    networks:
+      ingress:
+        ipv4_address: 172.30.82.2
     profiles: ["https"]
     environment:
       YOLCHI_DOMAIN: ${YOLCHI_DOMAIN:-localhost}
@@ -65,6 +71,11 @@ services:
     ports: ["127.0.0.1:3008:3000"]
     depends_on: [prometheus]
     restart: unless-stopped
+networks:
+  ingress:
+    ipam:
+      config:
+        - subnet: 172.30.82.0/24
 volumes:
   database:
   payload-keys:

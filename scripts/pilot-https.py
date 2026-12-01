@@ -4,6 +4,7 @@
 import argparse
 import fcntl
 import json
+import ipaddress
 import os
 from pathlib import Path
 import re
@@ -23,7 +24,7 @@ STATE = LOCAL / 'pilot-https-state.json'
 DOCKER = shutil.which('docker') or '/usr/local/bin/docker'
 CONTAINER = 'yolchi-local-https'
 APP_CONTAINER = 'yolchi-bot-app-1'
-CONTROLS_VERSION = 3
+CONTROLS_VERSION = 4
 _next_docker_start = 0
 _next_app_restart = 0
 
@@ -148,6 +149,32 @@ def current_tunnel_url():
     return urls[-1] if urls else None
 
 
+def sync_proxy_settings():
+    # Trust only the current tunnel container, never an arbitrary forwarded header.
+    networks = json.loads(docker('inspect', '--format', '{{json .NetworkSettings.Networks}}', CONTAINER))
+    addresses = sorted({str(ipaddress.ip_address(network['IPAddress']))
+                        for network in networks.values() if network.get('IPAddress')})
+    if not addresses:
+        raise RuntimeError('Tunnel proxy IP is unavailable')
+    proxies = ','.join(addresses)
+    content = PILOT.read_text()
+    updated = content
+    for key, value in [('YOLCHI_TRUSTED_PROXY_IPS', proxies),
+                       ('YOLCHI_PROXY_CLIENT_IP_HEADER', 'CF-Connecting-IP')]:
+        line = '      ' + key + ': "' + value + '"'
+        pattern = r'(?m)^      ' + key + r':[^\n]*$'
+        if re.search(pattern, updated):
+            updated = re.sub(pattern, lambda match: line, updated)
+        else:
+            updated = updated.rstrip() + '\n' + line + '\n'
+    if updated != content:
+        temporary = PILOT.with_suffix('.yml.tmp')
+        temporary.write_text(updated)
+        temporary.chmod(PILOT.stat().st_mode & 0o777)
+        os.replace(temporary, PILOT)
+    return proxies
+
+
 def recover(force=False):
     if not frontend_available('http://127.0.0.1:8088/'):
         raise RuntimeError('Local Mini App server is unavailable')
@@ -183,9 +210,11 @@ def recover(force=False):
         temporary.chmod(PILOT.stat().st_mode & 0o777)
         os.replace(temporary, PILOT)
 
+    proxy_ips = sync_proxy_settings()
     try:
         saved = json.loads(STATE.read_text())
-        synchronized = (saved.get('url') == url and saved.get('controls_version') == CONTROLS_VERSION
+        synchronized = (saved.get('url') == url and saved.get('proxy_ips') == proxy_ips
+                        and saved.get('controls_version') == CONTROLS_VERSION
                         and time.time() - saved.get('checked_at', 0) < 300)
     except (OSError, ValueError):
         synchronized = False
@@ -195,7 +224,10 @@ def recover(force=False):
         raise RuntimeError('Mini App DNS is not ready yet')
     environment = json.loads(compose('config', '--format', 'json'))['services']['app']['environment']
     runtime = docker('inspect', '--format', '{{json .Config.Env}}', 'yolchi-bot-app-1')
-    if 'YOLCHI_MINI_APP_URL=' + url not in json.loads(runtime):
+    required = {'YOLCHI_MINI_APP_URL=' + url}
+    required.update(key + '=' + str(environment[key]) for key in
+                    ('YOLCHI_TRUSTED_PROXY_IPS', 'YOLCHI_PROXY_CLIENT_IP_HEADER') if key in environment)
+    if not required.issubset(set(json.loads(runtime))):
         compose('up', '-d', '--no-deps', '--no-build', 'app')
     for attempt in range(30):
         if frontend_available(url):
@@ -205,7 +237,7 @@ def recover(force=False):
         raise RuntimeError('Mini App did not become ready after restarting')
     sync_controls(environment, url)
     temporary = STATE.with_suffix('.tmp')
-    temporary.write_text(json.dumps({'url': url, 'controls_version': CONTROLS_VERSION, 'checked_at': time.time()}) + '\n')
+    temporary.write_text(json.dumps({'url': url, 'proxy_ips': proxy_ips, 'controls_version': CONTROLS_VERSION, 'checked_at': time.time()}) + '\n')
     os.replace(temporary, STATE)
     print('PILOT_HTTPS synchronized ' + url, flush=True)
     return url

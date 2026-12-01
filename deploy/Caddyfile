@@ -11,5 +11,7 @@
  }
  @internal path /actuator/*
  respond @internal 404
- reverse_proxy app:8080
+ reverse_proxy app:8080 {
+  header_up X-Yolchi-Client-IP {remote_host}
+ }
 }

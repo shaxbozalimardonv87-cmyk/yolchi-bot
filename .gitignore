@@ -1,8 +1,7 @@
 /target/
 /target-native/
 /target-*/
-/.env
-/.env.*
+.env*
 !/.env.example
 /.local/
 /reports/*.json
@@ -17,18 +16,14 @@
 *.iml
 frontend/node_modules/
 frontend/dist/
-.env.bot
 backups/
 *.dump
 # Generated Mini App bundle; source lives in frontend/.
 src/main/resources/static/
-!.env.bot
 ui-tests/node_modules/
 ui-tests/test-results/
 reports/ui-artifacts/
 reports/*.png
 
-# Keep all local environment secrets out of Git.
-.env*
-!.env.example
+# Local pilot tunnel addresses are runtime configuration.
 compose.pilot.yml

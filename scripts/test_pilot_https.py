@@ -76,6 +76,22 @@ class ControlsSyncTest(unittest.TestCase):
                 pilot.sync_controls({'YOLCHI_OWNER_ID':'1001'}, 'https://new.trycloudflare.com')
 
 
+class ProxyTrustTest(unittest.TestCase):
+    def test_only_current_tunnel_ips_are_written_and_recreation_refreshes_them(self):
+        with tempfile.TemporaryDirectory() as directory:
+            config=Path(directory)/'compose.pilot.yml'
+            config.write_text('services:\n  app:\n    environment:\n      YOLCHI_MINI_APP_URL: https://test.trycloudflare.com\n')
+            networks={'network':{'IPAddress':'172.22.0.6'}}
+            with patch.object(pilot,'PILOT',config),patch.object(pilot,'docker',side_effect=lambda *args:json.dumps(networks)):
+                self.assertEqual(pilot.sync_proxy_settings(),'172.22.0.6')
+                self.assertIn('YOLCHI_TRUSTED_PROXY_IPS: "172.22.0.6"',config.read_text())
+                networks['network']['IPAddress']='172.22.0.9'
+                pilot.sync_proxy_settings()
+                self.assertNotIn('172.22.0.6',config.read_text())
+                self.assertIn('172.22.0.9',config.read_text())
+                self.assertEqual(config.read_text().count('YOLCHI_TRUSTED_PROXY_IPS:'),1)
+
+
 class PilotHttpsRecoveryTest(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
@@ -96,6 +112,7 @@ class PilotHttpsRecoveryTest(unittest.TestCase):
         self.docker = self.mock('docker', return_value=json.dumps(['YOLCHI_MINI_APP_URL=' + self.old]))
         self.compose = self.mock('compose', return_value=json.dumps({'services': {'app': {'environment': {}}}}))
         self.sync = self.mock('sync_controls')
+        self.mock('sync_proxy_settings', return_value='')
         sleep = patch.object(pilot.time, 'sleep')
         sleep.start()
         self.addCleanup(sleep.stop)
@@ -111,7 +128,7 @@ class PilotHttpsRecoveryTest(unittest.TestCase):
         return result
 
     def test_healthy_synchronized_tunnel_is_left_running(self):
-        self.state.write_text(json.dumps({'url': self.old, 'controls_version': 3, 'checked_at': time.time()}))
+        self.state.write_text(json.dumps({'url': self.old, 'controls_version': pilot.CONTROLS_VERSION, 'proxy_ips':'', 'checked_at': time.time()}))
         pilot.recover()
         self.docker.assert_not_called()
         self.compose.assert_not_called()
@@ -124,7 +141,7 @@ class PilotHttpsRecoveryTest(unittest.TestCase):
         self.assertEqual(json.loads(self.state.read_text())['url'], self.old)
 
     def test_manual_repair_resynchronizes_even_when_tunnel_is_healthy(self):
-        self.state.write_text(json.dumps({'url': self.old, 'controls_version': 3, 'checked_at': time.time()}))
+        self.state.write_text(json.dumps({'url': self.old, 'controls_version': pilot.CONTROLS_VERSION, 'proxy_ips':'', 'checked_at': time.time()}))
         self.assertEqual(pilot.recover(force=True), self.old)
         self.sync.assert_called_once_with({}, self.old)
         self.dns.assert_called_once_with(self.old)
@@ -192,7 +209,7 @@ class PilotHttpsRecoveryTest(unittest.TestCase):
         self.sync.assert_not_called()
 
     def test_one_failed_public_probe_does_not_replace_a_working_tunnel(self):
-        self.state.write_text(json.dumps({'url': self.old, 'controls_version': 3, 'checked_at': time.time()}))
+        self.state.write_text(json.dumps({'url': self.old, 'controls_version': pilot.CONTROLS_VERSION, 'proxy_ips':'', 'checked_at': time.time()}))
         pilot.frontend_available.side_effect = [True, False, True]
         pilot.recover()
         self.docker.assert_not_called()
