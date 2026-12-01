@@ -1,1 +1,1 @@
-{"name":"yolchi-local-ui-tests","private":true,"type":"module","scripts":{"test":"playwright test"},"devDependencies":{"@playwright/test":"1.56.1"}}
+{"name":"yolchi-local-ui-tests","private":true,"type":"module","scripts":{"test":"playwright test"},"devDependencies":{"@playwright/test":"1.65.1"}}
