@@ -4,7 +4,7 @@ COPY frontend/package*.json ./
 RUN npm ci --ignore-scripts
 COPY frontend/ ./
 RUN npm run build
-FROM maven:3.9.9-eclipse-temurin-21 AS backend
+FROM maven:3.10.0-eclipse-temurin-27 AS backend
 ARG TDLIGHT_NATIVE=linux_arm64_gnu_ssl3
 WORKDIR /build
 COPY pom.xml ./
