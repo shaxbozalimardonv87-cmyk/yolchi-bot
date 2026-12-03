@@ -12,7 +12,7 @@ COPY src/main ./src/main
 COPY src/tdlight ./src/tdlight
 COPY --from=frontend /build/dist ./src/main/resources/static
 RUN --mount=type=cache,id=s/01ee11f6-1eb1-48b7-9f8e-89643835bb53-/root/.m2,target=/root/.m2 mvn -B -q -Ptdlight -Dtdlight.native=${TDLIGHT_NATIVE} -Dmaven.test.skip=true package
-FROM eclipse-temurin:21-jre-jammy
+FROM eclipse-temurin:25-jre-jammy
 RUN groupadd --gid 10001 yolchi && useradd --uid 10001 --gid 10001 --create-home yolchi && mkdir -p /data/keys /data/session && chown -R yolchi:yolchi /data
 WORKDIR /app
 COPY --from=backend /build/target/yolchi-poc-0.1.0-SNAPSHOT.jar /app/yolchi.jar
