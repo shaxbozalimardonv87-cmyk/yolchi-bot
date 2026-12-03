@@ -1252,6 +1252,36 @@ class ApplicationTest {
       && json.valueToTree(body).path("entities").path(0).path("url").asText().equals("https://t.me/test_group/33")));
  }
 
+ @Test void migratedGroupUsesTelegramProvidedDestination() {
+  customer();
+  db.update("update settings set value='-9001' where key='fallback'");
+  when(bot.call(eq("sendMessage"),anyMap())).thenReturn(
+    new BotApi.Response(false,400,null,0,"Bad Request: group upgraded",-100987654321L),
+    new BotApi.Response(true,200,json.createObjectNode().put("message_id",99),0));
+  publisher.send();
+  assertThat(db.one("select state,error,chat_id from deliveries"))
+    .containsEntry("state","RETRY_WAIT").containsEntry("error","CHAT_MIGRATED").containsEntry("chat_id",-100987654321L);
+  assertThat(db.setting("fallback")).isEqualTo("-100987654321");
+  db.update("delete from rate_reservations");publisher.send();
+  assertThat(db.one("select state,attempts from deliveries")).containsEntry("state","SENT").containsEntry("attempts",2);
+ }
+
+ @Test void unrecognizedProfileRejectionRetriesOnlyOnceWithSourceLink() {
+  ingress.accept(new Pipeline.Incoming(1,-1001,33,1486836838L,null,t,
+    "Toshkentdan Samarqandga mashina kerak","https://t.me/test_group/33",null,false,0));ingress.drain();
+  when(bot.call(eq("sendMessage"),anyMap())).thenReturn(new BotApi.Response(false,400,null,0,"Bad Request: unsupported link"),
+    new BotApi.Response(false,400,null,0,"Bad Request: another issue"));
+  publisher.send();
+  assertThat(db.one("select state,error,contact_url from deliveries"))
+    .containsEntry("state","RETRY_WAIT").containsEntry("error","PROFILE_LINK_UNAVAILABLE")
+    .containsEntry("contact_url","https://t.me/test_group/33");
+  db.update("update deliveries set due_at=now()-interval '1 second'");db.update("delete from rate_reservations");
+  publisher.send();
+  assertThat(db.one("select state,attempts from deliveries")).containsEntry("state","FAILED").containsEntry("attempts",2);
+  publisher.send();
+  verify(bot,times(2)).call(eq("sendMessage"),anyMap());
+ }
+
  @Test void unknownProfileSendRetriesWithoutDowngradingContact() {
   receive(-1001,1486836838L,t,"Toshkentdan Samarqandga mashina kerak");
   when(bot.call(eq("sendMessage"),anyMap())).thenReturn(new BotApi.Response(false,0,null,0));

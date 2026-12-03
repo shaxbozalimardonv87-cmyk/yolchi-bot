@@ -199,15 +199,32 @@ public class Publisher {
                   "Guruh yoki shaxsiy chatga yuborish rad etildi. Navbatni tekshiring.");
               db.update(
                   "update routes set access='BLOCKED' where destination=?", row.get("chat_id"));
-            } else if(CustomerContact.profileRejected(result) && contactHeader && !rendered.entities().isEmpty()
+            } else if (result.code()==400 && result.migrateToChatId()<0
+                && result.migrateToChatId()!=Db.num(row.get("chat_id"))) {
+              long oldChat=Db.num(row.get("chat_id"));
+              long newChat=result.migrateToChatId();
+              db.update("update settings set value=? where key='fallback' and value=?", Long.toString(newChat), Long.toString(oldChat));
+              db.update("update routes set destination=? where destination=?", newChat, oldChat);
+              db.update("update deliveries set chat_id=?,due_at=now() where id=?", newChat,row.get("id"));
+              state="RETRY_WAIT";error="CHAT_MIGRATED";
+            } else if(result.code()==400 && row.get("contact_fallback_url")!=null && contactHeader && !rendered.entities().isEmpty()
                 && CustomerContact.isProfile((String)row.get("contact_url"))) {
-              // Telegram explicitly rejected this send, so a plain/source-link retry cannot duplicate it.
+              // An HTTP 400 is a definite rejection. Retry once without the profile link.
               // Unknown/timeout outcomes never take this path.
               state="RETRY_WAIT";error="PROFILE_LINK_UNAVAILABLE";
               db.update("update deliveries set contact_url=contact_fallback_url,due_at=now()+interval '1 second' where id=?",row.get("id"));
             } else if(result.code()>=400&&result.code()<500){
               org.slf4j.LoggerFactory.getLogger(Publisher.class).warn("Telegram rejected delivery: HTTP {}, profile link {}, source link {}",result.code(),CustomerContact.isProfile((String)row.get("contact_url")),row.get("contact_fallback_url")!=null);
-              state="FAILED";error="TELEGRAM_"+result.code();
+              String reason = result.description() == null ? "" : result.description().toLowerCase(Locale.ROOT);
+              String detail = reason.contains("chat not found") ? "CHAT_NOT_FOUND"
+                  : reason.contains("message is too long") ? "MESSAGE_TOO_LONG"
+                  : reason.contains("text must be non-empty") || reason.contains("message text is empty") ? "EMPTY_TEXT"
+                  : reason.contains("can't parse entities") ? "INVALID_ENTITIES"
+                  : reason.contains("button_url_invalid") || reason.contains("wrong http url") ? "INVALID_BUTTON_URL"
+                  : reason.contains("reply message not found") ? "REPLY_NOT_FOUND"
+                  : reason.contains("message thread not found") ? "THREAD_NOT_FOUND"
+                  : (reason.contains("migrate") || reason.contains("upgraded to a supergroup")) ? "CHAT_MIGRATED" : "OTHER_BAD_REQUEST";
+              state="FAILED";error="TELEGRAM_"+result.code()+"_"+detail;
               alerts.raise("delivery_invalid","Telegram yuborishni aniq rad etdi. Xabarni tekshirish kerak.");
             } else if ("REQUEST".equals(row.get("kind"))
                 && db.count("select count(*) from requests where id=? and status='ACTIVE'",row.get("request_id"))>0) {

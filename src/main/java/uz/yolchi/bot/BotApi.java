@@ -9,7 +9,8 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class BotApi {
-  public record Response(boolean ok, int code, JsonNode result, int retryAfter, String description) {
+  public record Response(boolean ok, int code, JsonNode result, int retryAfter, String description, long migrateToChatId) {
+    public Response(boolean ok,int code,JsonNode result,int retryAfter,String description) { this(ok,code,result,retryAfter,description,0); }
     public Response(boolean ok,int code,JsonNode result,int retryAfter) { this(ok,code,result,retryAfter,""); }
   }
 
@@ -45,7 +46,8 @@ public class BotApi {
           parsed.path("error_code").asInt(response.statusCode()),
           parsed.path("result"),
           parsed.path("parameters").path("retry_after").asInt(0),
-          parsed.path("description").asText(""));
+          parsed.path("description").asText(""),
+          parsed.path("parameters").path("migrate_to_chat_id").asLong(0));
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       return new Response(false, 0, null, 0);
