@@ -16,6 +16,7 @@ FROM eclipse-temurin:21-jre-jammy
 RUN groupadd --gid 10001 yolchi && useradd --uid 10001 --gid 10001 --create-home yolchi && mkdir -p /data/keys /data/session && chown -R yolchi:yolchi /data
 WORKDIR /app
 COPY --from=backend /build/target/yolchi-poc-0.1.0-SNAPSHOT.jar /app/yolchi.jar
+COPY deploy/container-entrypoint.sh /app/container-entrypoint.sh
 USER 10001:10001
 EXPOSE 8080 9090
-ENTRYPOINT ["java","-XX:MaxRAMPercentage=65","-jar","/app/yolchi.jar"]
+ENTRYPOINT ["/bin/sh","/app/container-entrypoint.sh"]
